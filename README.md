@@ -11,12 +11,5 @@ My daily Data Structures and Algorithms practice using LeetCode.
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0217-contains-duplicate](https://github.com/pudianushka/DSA-Practice-2027/tree/main/0217-contains-duplicate/) | Easy |
-## Hash Table
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0217-contains-duplicate](https://github.com/pudianushka/DSA-Practice-2027/tree/main/0217-contains-duplicate/) | Easy |
-## Sorting
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0217-contains-duplicate](https://github.com/pudianushka/DSA-Practice-2027/tree/main/0217-contains-duplicate/) | Easy |
+
 <!---LeetCode Topics End-->
