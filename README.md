@@ -1,15 +1,9 @@
 # DSA-Practice-2027
 My daily Data Structures and Algorithms practice using LeetCode.
 
-<!---LeetCode Topics Start-->
-# LeetCode Topics
-## Math
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0007-reverse-integer](https://github.com/pudianushka/DSA-Practice-2027/tree/main/0007-reverse-integer/) | Medium |
-## Array
-| Problem Name | Difficulty |
-| ------- | ------- |
-| [0217-contains-duplicate](https://github.com/pudianushka/DSA-Practice-2027/tree/main/0217-contains-duplicate/) | Easy |
+**Total solved: 2**
 
-<!---LeetCode Topics End-->
+| Date Solved | Problem No. | Problem Title |
+|---|---|---|
+| 28 Dec 2026 | 7 | [Reverse Integer](0007-reverse-integer/) |
+| 30 Dec 2026 | 217 | [Contains Duplicate](0217-contains-duplicate/) |
