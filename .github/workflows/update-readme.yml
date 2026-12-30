@@ -1,0 +1,68 @@
+name: Update progress table
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-readme
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Build README
+        run: |
+          python3 << 'EOF'
+          import os, re, subprocess
+          from datetime import datetime, timezone, timedelta
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+          rows = []
+
+          for folder in os.listdir('.'):
+              m = re.match(r'^(\d+)-(.+)$', folder)
+              if not m or not os.path.isdir(folder):
+                  continue
+              times = subprocess.check_output(
+                  ['git', 'log', '--format=%at', '--', folder], text=True).split()
+              if not times:
+                  continue
+              first = min(map(int, times))
+              words = m.group(2).split('-')
+              title = ' '.join(
+                  w.upper() if w in ('ii', 'iii', 'iv') else w.capitalize()
+                  for w in words)
+              rows.append((first, int(m.group(1)), title, folder))
+
+          rows.sort()
+
+          with open('README.md', 'w') as f:
+              f.write('# DSA-Practice-2027\n')
+              f.write('My daily Data Structures and Algorithms practice using LeetCode.\n\n')
+              f.write(f'**Total solved: {len(rows)}**\n\n')
+              f.write('| Date Solved | Problem No. | Problem Title |\n')
+              f.write('|---|---|---|\n')
+              for first, num, title, folder in rows:
+                  date = datetime.fromtimestamp(first, IST).strftime('%d %b %Y')
+                  f.write(f'| {date} | {num} | [{title}]({folder}/) |\n')
+          EOF
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet && exit 0
+          git commit -m "Update progress table"
+          git pull --rebase
+          git push
